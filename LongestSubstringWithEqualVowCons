@@ -1,0 +1,31 @@
+#include <iostream>
+#include<map>
+using namespace std;
+int find(char c){
+    if(!isalpha(c))
+        return 3;
+    c = tolower(c);
+    if(c == 'a' || c == 'e' || c == 'i' || c == 'o' || c=='u')
+        return 1;
+    return 2;
+}
+int main() {
+    string s;
+    int cnt =0,ans=0;
+    cin>>s;
+    map<int,int> m;
+    m[0]=0;
+    for(int i=1;i<=s.length();i++){
+        int t = find(s[i-1]);
+        if(t == 1)
+            cnt++;
+        else if(t == 2)
+            cnt--;
+        if(m.find(cnt) == m.end())
+            m[cnt] = i;
+        else{
+            ans = max(ans,i-m[cnt]);
+        }
+    }
+    cout<<ans;   
+}
